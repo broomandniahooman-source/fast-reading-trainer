@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Skim Trainer Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* CSS Reset and Variables */
+:root {
+  --bg-color: #0c0c0c;
+  --sidebar-bg: #141414;
+  --border-color: #262626;
+  --text-primary: #ededed;
+  --text-secondary: #888888;
+  --accent: #ededed;
+  --accent-text: #0c0c0c;
+  --accent-hover: #ffffff;
+  --success: #238636;
+  --danger: #e5534b;
+  --focus-ring: rgba(255, 255, 255, 0.15);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-reading: "Lora", serif;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 24px 48px rgba(0,0,0,0.6);
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+  --bg-color: #fcfcfc;
+  --sidebar-bg: #ffffff;
+  --border-color: #e5e5e5;
+  --text-primary: #111111;
+  --text-secondary: #666666;
+  --accent: #111111;
+  --accent-text: #ffffff;
+  --accent-hover: #000000;
+  --focus-ring: rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 24px 48px rgba(0,0,0,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-ui);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  transition: background-color var(--transition), color var(--transition);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; border: 2px solid var(--bg-color); }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+/* Typography */
+h1, h2, h3 { font-weight: 600; color: var(--text-primary); letter-spacing: -0.02em; }
+p, label { color: var(--text-secondary); font-size: 13px; font-weight: 500; }
+
+/* Keyboard Hints */
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  height: 20px;
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--text-secondary);
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  margin-left: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+}
+
+/* Buttons */
+button {
+  background-color: var(--sidebar-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  box-shadow: var(--shadow-sm);
+}
+button:hover {
+  background-color: var(--border-color);
+  border-color: var(--text-secondary);
+}
+button:active {
+  transform: scale(0.97);
+}
+button.primary {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border-color: transparent;
+  font-weight: 600;
+}
+button.primary:hover {
+  background-color: var(--accent-hover);
+}
+button.primary kbd {
+  background-color: transparent;
+  border-color: rgba(128,128,128,0.3);
+  color: inherit;
+  box-shadow: none;
+}
+button.icon-btn {
+  padding: 8px;
+}
+button.icon-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Inputs */
+input, select, textarea {
+  width: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13px;
+  font-family: var(--font-ui);
+  transition: var(--transition-fast);
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+}
+input:hover, select:hover, textarea:hover {
+  border-color: var(--text-secondary);
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+textarea { resize: vertical; line-height: 1.5; }
+
+/* Layout */
+.sidebar {
+  width: 340px;
+  background-color: var(--sidebar-bg);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), margin-left var(--transition);
+  z-index: 100;
+  box-shadow: var(--shadow-lg);
+}
+.sidebar-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sidebar-header h2 {
+  font-size: 16px;
+}
+.sidebar-content {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.form-group-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.form-group-row label:not(.toggle-switch) {
+  flex: 1;
+}
+.form-group-row input:not([type="checkbox"]), .form-group-row select {
+  width: 100px;
+}
+.flex-row {
+  display: flex;
+  gap: 12px;
+}
+.flex-row > * { flex: 1; }
+
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: var(--bg-color);
+}
+
+.top-bar {
+  height: 64px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+.stats-group {
+  display: flex;
+  gap: 32px;
+}
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stat-item label {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+.stat-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--sidebar-bg);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.reading-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 8vh 40px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.text-display {
+  font-family: var(--font-reading);
+  font-size: 32px;
+  line-height: 1.8;
+  max-width: 800px;
+  width: 100%;
+  color: var(--text-primary);
+  transition: font-size var(--transition);
+  font-weight: 400;
+}
+
+.word {
+  display: inline-block;
+  margin-right: 0.25em;
+  transition: opacity 0.4s ease, filter 0.4s ease, color 0.4s ease, text-shadow 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease, transform 0.2s ease;
+  padding: 2px 4px;
+  border-radius: 4px;
+  will-change: opacity, filter, color, background-color, box-shadow, transform;
+}
+.word.hidden {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* Modes Specifics */
+.text-display.mode-1 .word.hidden, .text-display.mode-3 .word.hidden {
+  display: none;
+}
+.text-display.mode-1, .text-display.mode-3, .text-display.mode-7 {
+  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  align-content: center;
+  font-size: 48px;
+}
+.text-display.mode-7 .word {
+  display: none;
+}
+.text-display.mode-7 .word.highlight {
+  display: inline-block;
+  margin: 0 4px;
+  font-size: 1.5em;
+  background: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  animation: none !important;
+  transform: scale(1.1);
+}
+
+.word.dimmed {
+  opacity: 0.15;
+}
+.word.dimmed-past {
+  opacity: 0.3;
+}
+.word.dimmed-future {
+  opacity: 0.1;
+  filter: blur(3px);
+}
+@keyframes pulse-glow {
+  0%, 100% { 
+    text-shadow: 0 0 2px transparent; 
+    background-color: transparent;
+    box-shadow: 0 0 0 transparent;
+  }
+  50% { 
+    text-shadow: 0 0 12px var(--glow-color, var(--text-primary)); 
+    background-color: var(--glow-bg, rgba(255, 255, 255, 0.04));
+    box-shadow: 0 0 8px var(--glow-bg, rgba(255, 255, 255, 0.04));
+  }
+}
+@keyframes pulse-glow-light {
+  0%, 100% { 
+    text-shadow: 0 0 2px transparent; 
+    background-color: transparent;
+    box-shadow: 0 0 0 transparent;
+  }
+  50% { 
+    text-shadow: 0 0 12px var(--glow-color, rgba(0,0,0,0.3)); 
+    background-color: var(--glow-bg, rgba(0, 0, 0, 0.03));
+    box-shadow: 0 0 8px var(--glow-bg, rgba(0, 0, 0, 0.03));
+  }
+}
+.text-display.glow-blue { --glow-color: #3b82f6; --glow-bg: rgba(59, 130, 246, 0.15); }
+.text-display.glow-green { --glow-color: #22c55e; --glow-bg: rgba(34, 197, 94, 0.15); }
+.text-display.glow-red { --glow-color: #ef4444; --glow-bg: rgba(239, 68, 68, 0.15); }
+.text-display.glow-yellow { --glow-color: #eab308; --glow-bg: rgba(234, 179, 8, 0.15); }
+.text-display.glow-purple { --glow-color: #a855f7; --glow-bg: rgba(168, 85, 247, 0.15); }
+.text-display.glow-none .word.highlight { animation: none !important; text-shadow: none !important; background-color: transparent !important; box-shadow: none !important; }
+
+.word.highlight {
+  color: var(--text-primary);
+  font-weight: 500;
+  animation: pulse-glow 2.5s infinite ease-in-out;
+}
+.word.highlight:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+[data-theme="light"] .word.highlight {
+  font-weight: 600;
+  animation: pulse-glow-light 2.5s infinite ease-in-out;
+}
+
+.controls-bar {
+  padding: 24px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: linear-gradient(to top, var(--bg-color) 60%, transparent);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transition: var(--transition);
+}
+
+.controls-wrapper {
+  background-color: var(--sidebar-bg);
+  border: 1px solid var(--border-color);
+  padding: 8px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  gap: 8px;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal {
+  background: var(--sidebar-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  width: 440px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transform: translateY(20px) scale(0.95);
+  transition: transform var(--transition), opacity var(--transition);
+  opacity: 0;
+}
+.modal-overlay.active .modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+.modal h3 {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modal p {
+  font-size: 14px;
+}
+
+/* Matching UI */
+.match-ui {
+  flex: 1;
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+  overflow: hidden;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+.match-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding-right: 16px;
+}
+.match-card {
+  background: var(--sidebar-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.drop-zone {
+  min-height: 56px;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+  background: var(--bg-color);
+  font-size: 13px;
+}
+.drop-zone.drag-over {
+  border-color: var(--accent);
+  background: var(--focus-ring);
+  color: var(--accent);
+}
+.draggable-heading {
+  background: var(--sidebar-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  cursor: grab;
+  user-select: none;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.draggable-heading::before {
+  content: '⋮⋮';
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1;
+}
+.draggable-heading:hover {
+  border-color: var(--text-secondary);
+}
+.draggable-heading:active { 
+  cursor: grabbing; 
+  transform: scale(0.98);
+}
+.draggable-heading.dragging {
+  opacity: 0.5;
+}
+
+/* Presentation Mode */
+body.presentation .sidebar {
+  transform: translateX(-100%);
+  margin-left: -340px;
+}
+body.presentation .controls-bar {
+  opacity: 0.3;
+}
+body.presentation .controls-bar:hover {
+  opacity: 1;
+}
+body.presentation .top-bar {
+  opacity: 0.3;
+}
+body.presentation .top-bar:hover {
+  opacity: 1;
+}
+.hidden {
+  display: none !important;
+}
+
+/* Instructions Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  text-align: center;
+  font-family: var(--font-ui);
+}
+.empty-state h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+.empty-state p {
+  font-size: 15px;
+  margin-bottom: 32px;
+  max-width: 400px;
+  line-height: 1.6;
+}
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 16px 32px;
+  text-align: left;
+  background: var(--sidebar-bg);
+  padding: 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.shortcut-row span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  flex: 0 0 36px;
+}
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--border-color);
+  transition: .3s;
+  border-radius: 20px;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--text-primary);
+  transition: .3s;
+  border-radius: 50%;
+}
+input:checked + .slider {
+  background-color: var(--accent);
+}
+input:checked + .slider:before {
+  transform: translateX(16px);
+  background-color: var(--accent-text);
+}
+
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>IELTS Skim Trainer Pro</h2>
+    <button class="icon-btn" id="btn-theme" title="Toggle Theme (D/L)">
+      <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
+  </div>
+  <div class="sidebar-content">
+    <div class="form-section">
+      <div class="form-group">
+        <label>Passage Text</label>
+        <textarea id="input-text" rows="5" placeholder="Paste reading passage here..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Headings (Optional)</label>
+        <textarea id="input-headings" rows="3" placeholder="One heading per line..."></textarea>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="primary" id="btn-load" style="flex: 1; padding: 12px;">Start Training</button>
+        <button id="btn-sample" style="flex: 1; padding: 12px; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer;">Load Sample</button>
+      </div>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 8px 0;">
+
+    <div class="form-section">
+      <div class="form-group">
+        <label>Reading Mode</label>
+        <select id="select-mode">
+          <option value="1">Chunk Flash</option>
+          <option value="2">Guided Teleprompter</option>
+          <option value="3">Eye-span Trainer</option>
+          <option value="4" selected>Focus Reading</option>
+          <option value="5">Semantic Phrase Flash</option>
+          <option value="6">Semantic Focus Reading</option>
+          <option value="7">Anti-Subvocalization RSVP (Centered)</option>
+        </select>
+      </div>
+      
+      <div class="form-group-row">
+        <label>Speed (WPM)</label>
+        <input type="number" id="input-wpm" value="250" min="50" max="1000">
+      </div>
+      <div class="form-group-row">
+        <label>Chunk Size</label>
+        <input type="number" id="input-chunk" value="4" min="1" max="10">
+      </div>
+      <div class="form-group-row">
+        <label>Progression (+WPM/Par)</label>
+        <input type="number" id="input-prog" value="10" min="0" max="100">
+      </div>
+      
+      <div class="form-group">
+        <label>Subvocalization Distractor</label>
+        <select id="select-distractor">
+          <option value="none">None</option>
+          <option value="numbers">Numbers (1-4)</option>
+          <option value="letters">Letters (A-D)</option>
+        </select>
+      </div>
+      
+      <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 8px 0;">
+      
+      <div class="form-group">
+        <label>Font Family</label>
+        <select id="select-font-family">
+          <option value="'Lora', serif">Lora (Serif)</option>
+          <option value="'Inter', sans-serif">Inter (Sans)</option>
+          <option value="Arial, sans-serif">Arial</option>
+          <option value="Georgia, serif">Georgia</option>
+          <option value="monospace">Monospace</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Text Alignment</label>
+        <select id="select-align">
+          <option value="left">Left</option>
+          <option value="center">Center</option>
+          <option value="justify">Justify</option>
+          <option value="right">Right</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label>Reading Width</label>
+        <select id="select-width">
+          <option value="600px">Narrow (600px)</option>
+          <option value="800px" selected>Medium (800px)</option>
+          <option value="1000px">Wide (1000px)</option>
+          <option value="100%">Max (Full)</option>
+        </select>
+      </div>
+      
+      <div class="form-group-row">
+        <label>Font Size</label>
+        <input type="number" id="input-font" value="32" min="16" max="64">
+      </div>
+      
+      <div class="form-group">
+        <label>Focus Glow Color</label>
+        <select id="select-glow-color">
+          <option value="none">None</option>
+          <option value="default" selected>Default</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="red">Red</option>
+          <option value="yellow">Yellow</option>
+          <option value="purple">Purple</option>
+        </select>
+      </div>
+      
+      <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 8px 0;">
+
+      <div class="form-group-row">
+        <label title="Slows down slightly when encountering punctuation">Pause at Punctuation</label>
+        <label class="toggle-switch">
+          <input type="checkbox" id="input-pause-punct" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="form-group-row">
+        <label title="Skip common words like 'the', 'a', 'an'">Skip Stopwords</label>
+        <label class="toggle-switch">
+          <input type="checkbox" id="input-skip-stopwords">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="form-group" id="group-stopwords" style="display: none; margin-top: 8px;">
+        <label>Stopwords List (comma separated)</label>
+        <textarea id="input-stopwords-list" rows="2" style="font-size: 12px; font-family: monospace;">the, a, an, and, or, but, in, on, at, to, for, of, with, by</textarea>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="main-area">
+  <div class="top-bar">
+    <div class="stats-group">
+      <div class="stat-item">
+        <label>Paragraph</label>
+        <div class="stat-value"><span id="lbl-par">0</span> <span style="color:var(--text-secondary);font-weight:400">/</span> <span id="lbl-total-par">0</span></div>
+      </div>
+      <div class="stat-item">
+        <label>Speed</label>
+        <div class="stat-value"><span id="lbl-wpm">0</span> WPM</div>
+      </div>
+    </div>
+    <div class="stats-group">
+      <div class="stat-item">
+        <label>Time</label>
+        <div class="stat-value" id="lbl-time">00:00</div>
+      </div>
+      <button id="btn-guide" title="Practice Guide">Guide <kbd>?</kbd></button>
+      <button id="btn-present" title="Presentation Mode">Present <kbd>F</kbd></button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-guide" style="z-index: 300;">
+    <div class="modal" style="width: 700px; max-height: 85vh; overflow-y: auto;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 16px; margin-bottom: 16px;">
+        <h3 style="font-size: 20px;">IELTS Reading Practice Guide</h3>
+        <button class="icon-btn" id="btn-close-guide">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      
+      <div style="font-size: 14px; line-height: 1.6; color: var(--text-primary); display: flex; flex-direction: column; gap: 20px;">
+        <section>
+          <h4 style="color: var(--accent); margin-bottom: 8px;">Reading Modes</h4>
+          <ul style="padding-left: 20px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 8px;">
+            <li><strong>1. Chunk Flash:</strong> Forces you to abandon word-by-word reading. It flashes arbitrary chunks to widen foveal vision.</li>
+            <li><strong>2. Guided Teleprompter:</strong> Simulates a natural reading flow line-by-line, preventing regression.</li>
+            <li><strong>3. Eye-span Trainer:</strong> Flashes overlapping phrases to train your brain to bridge concepts without losing context.</li>
+            <li><strong>4. Focus Reading:</strong> Highlights arbitrary chunks within the full text context, helping you maintain a sense of paragraph structure while pacing you.</li>
+            <li><strong>5. Semantic Phrase Flash:</strong> Dynamically chunks words by grammatical boundaries (prepositions, conjunctions, punctuation) to process meaning faster.</li>
+            <li><strong>6. Semantic Focus Reading:</strong> Highlights grammatical and meaningful phrases within the full text context, combining structural awareness with cognitive chunking.</li>
+            <li><strong>7. Anti-Subvocalization RSVP (Centered):</strong> Flashes words one by one in the exact center of the screen to eliminate eye movement and push speed beyond the subvocalization limit.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h4 style="color: var(--accent); margin-bottom: 8px;">Key Features</h4>
+          <ul style="padding-left: 20px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 8px;">
+            <li><strong>Progression (+WPM/Par):</strong> Automatically increases reading speed by this many words per minute after completing each paragraph. For example, if you start at 250 WPM with a progression of 10, paragraph 2 will run at 260 WPM, paragraph 3 at 270 WPM, and so on. This gently pushes your boundaries and builds fluency under pressure.</li>
+            <li><strong>Subvocalization Distractor:</strong> Flashes numbers (1-4) or letters (A-D) in the background to occupy your "inner voice" while you read, forcing you to rely on visual recognition rather than internal vocalization.</li>
+            <li><strong>Skip Stopwords:</strong> Removes low-information words, forcing you to construct meaning from keywords.</li>
+            <li><strong>Pause at Punctuation:</strong> Mimics natural cognitive pauses at clause boundaries.</li>
+            <li><strong>Paragraph Summaries (The "Main Idea" popup):</strong> At the end of each paragraph, you will be prompted to summarize the main idea in 5 words or fewer. This tests comprehension and forces you to synthesize meaning.</li>
+            <li><strong>Headings Matching:</strong> If you input headings into the 'Headings (Optional)' field before starting, you will be presented with a drag-and-drop matching activity at the end of the entire passage. This allows you to match your paragraph summaries against the provided headings.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h4 style="color: var(--accent); margin-bottom: 8px;">Performance Interpretation (ESL/EFL Standards)</h4>
+          <ul style="padding-left: 20px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 8px;">
+            <li><strong>150 - 200 WPM:</strong> Average conversational reading speed. Insufficient for finishing IELTS reading tests.</li>
+            <li><strong>250 - 300 WPM:</strong> The <em>target skimming speed</em> for IELTS Band 7.0+.</li>
+            <li><strong>350+ WPM:</strong> Advanced skimming. Essential for scanning passages for keywords. Rely on Semantic Focus.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="reading-container" id="reading-container">
+    <div id="distractor-overlay" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 15rem; font-weight: 800; opacity: 0; pointer-events: none; z-index: 0; transition: opacity 0.3s ease; color: var(--text-primary);"></div>
+    <div class="text-display mode-4" id="text-display">
+      <div class="empty-state">
+        <h2>Ready to start reading?</h2>
+        <p>Paste your IELTS passage in the sidebar and click Start Training to begin.</p>
+        <div class="shortcut-grid">
+          <div class="shortcut-row"><span>Play / Pause</span> <kbd>Space</kbd></div>
+          <div class="shortcut-row"><span>Next / Prev Chunk</span> <kbd>←</kbd> <kbd>→</kbd></div>
+          <div class="shortcut-row"><span>Next / Prev Paragraph</span> <kbd>↑</kbd> <kbd>↓</kbd></div>
+          <div class="shortcut-row"><span>Restart Paragraph</span> <kbd>R</kbd></div>
+          <div class="shortcut-row"><span>Presentation Mode</span> <kbd>F</kbd></div>
+          <div class="shortcut-row"><span>Exit Presentation</span> <kbd>Esc</kbd></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="match-ui hidden" id="match-ui">
+    <div style="grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 12px;">
+      <h2>Headings Matching Exercise</h2>
+      <button class="primary" id="btn-close-match">Finish & Close</button>
+    </div>
+    <div class="match-col" id="match-left">
+      <!-- Paragraphs and Drop Zones -->
+    </div>
+    <div class="match-col">
+      <h3>Available Headings</h3>
+      <p style="margin-bottom:16px;">Drag headings to the corresponding paragraphs to test comprehension.</p>
+      <div id="match-right" style="display:flex; flex-direction:column; gap:12px; min-height: 200px; padding-bottom: 40px;">
+        <!-- Draggable Headings -->
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-bar hidden" id="controls-bar">
+    <div style="width: 100%; max-width: 800px; margin-bottom: 12px; padding: 0 8px; display: flex; align-items: center; gap: 12px;">
+      <div style="font-size: 12px; color: var(--text-secondary); white-space: nowrap; font-family: monospace;" id="progress-text">0%</div>
+      <div style="flex: 1; height: 6px; background: var(--border-color); border-radius: 3px; overflow: hidden; position: relative;">
+        <div id="progress-fill" style="position: absolute; top: 0; left: 0; height: 100%; width: 0%; background: var(--accent); transition: width 0.1s linear;"></div>
+      </div>
+    </div>
+    <div class="controls-wrapper">
+      <button class="icon-btn" id="btn-prev-par" title="Previous Paragraph (Up Arrow)">
+        <svg viewBox="0 0 24 24"><path d="M19 20L12 13l-7 7M19 11L12 4l-7 7"></path></svg>
+      </button>
+      <button class="icon-btn" id="btn-prev-chunk" title="Previous Chunk (Left Arrow)">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>
+      </button>
+      
+      <button class="primary" id="btn-play" style="width: 100px;">
+        Play <kbd>Space</kbd>
+      </button>
+      
+      <button class="icon-btn" id="btn-next-chunk" title="Next Chunk (Right Arrow)">
+        <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg>
+      </button>
+      <button class="icon-btn" id="btn-next-par" title="Next Paragraph (Down Arrow)">
+        <svg viewBox="0 0 24 24"><path d="M5 4l7 7 7-7M5 13l7 7 7-7"></path></svg>
+      </button>
+      
+      <div style="width: 1px; height: 24px; background: var(--border-color); margin: 0 4px;"></div>
+      
+      <button class="icon-btn" id="btn-restart-par" title="Restart Paragraph (R)">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+      </button>
+    </div>
+  </div>
+</main>
+
+<div class="modal-overlay" id="modal-idea">
+  <div class="modal">
+    <h3>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Paragraph <span id="modal-par-num"></span> Complete
+    </h3>
+    <p>Summarize the main idea of this paragraph.</p>
+    <div>
+      <input type="text" id="input-idea" placeholder="Type here (max 5 words)..." autocomplete="off">
+      <p id="idea-error" style="color: var(--danger); font-size: 12px; margin-top: 8px; display: none;">Maximum 5 words allowed.</p>
+    </div>
+    <div style="display: flex; justify-content: flex-end;">
+      <button class="primary" id="btn-save-idea">Save & Continue <kbd>Enter</kbd></button>
+    </div>
+  </div>
+</div>
+
+<script>
+const app = {
+  paragraphs: [],
+  headings: [],
+  currentPar: 0,
+  currentChunk: 0,
+  words: [],
+  lines: [],
+  meaningfulChunks: [],
+  answers: [],
+  isPlaying: false,
+  timerInterval: null,
+  tickTimeout: null,
+  distractorInterval: null,
+  elapsedSecs: 0,
+  settings: {
+    mode: 4,
+    wpm: 250,
+    chunkSize: 4,
+    progressive: 10,
+    distractor: 'none',
+    fontSize: 32,
+    fontFamily: "'Lora', serif",
+    align: 'left',
+    width: '800px',
+    pausePunct: true,
+    skipStopwords: false,
+    stopwordsList: [],
+    glowColor: 'default'
+  },
+  ui: {
+    display: document.getElementById('text-display'),
+    container: document.getElementById('reading-container'),
+    playBtn: document.getElementById('btn-play'),
+  }
+};
+
+document.getElementById('btn-load').addEventListener('click', loadData);
+document.getElementById('btn-sample').addEventListener('click', loadSampleData);
+document.getElementById('btn-play').addEventListener('click', togglePlay);
+document.getElementById('btn-next-chunk').addEventListener('click', () => stepChunk(1));
+document.getElementById('btn-prev-chunk').addEventListener('click', () => stepChunk(-1));
+document.getElementById('btn-next-par').addEventListener('click', () => changePar(1));
+document.getElementById('btn-prev-par').addEventListener('click', () => changePar(-1));
+document.getElementById('btn-restart-par').addEventListener('click', restartPar);
+document.getElementById('btn-theme').addEventListener('click', toggleTheme);
+document.getElementById('btn-present').addEventListener('click', togglePresentation);
+document.getElementById('btn-save-idea').addEventListener('click', saveIdea);
+document.getElementById('input-idea').addEventListener('keyup', e => { if (e.key === 'Enter') saveIdea(); });
+
+document.getElementById('btn-guide').addEventListener('click', () => {
+  document.getElementById('modal-guide').classList.add('active');
+});
+document.getElementById('btn-close-guide').addEventListener('click', () => {
+  document.getElementById('modal-guide').classList.remove('active');
+});
+document.getElementById('btn-close-match').addEventListener('click', () => {
+  document.getElementById('match-ui').classList.add('hidden');
+  app.ui.display.innerHTML = '<div style="text-align:center;"><h2>Training Complete!</h2><p style="color:var(--text-secondary); margin-top: 10px;">All paragraphs finished.</p></div>';
+  app.ui.container.classList.remove('hidden');
+});
+
+['select-mode', 'input-wpm', 'input-chunk', 'input-prog', 'select-distractor', 'input-font', 'select-font-family', 'select-align', 'select-width', 'select-glow-color', 'input-pause-punct', 'input-skip-stopwords', 'input-stopwords-list'].forEach(id => {
+  document.getElementById(id).addEventListener('change', updateSettings);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (document.getElementById('modal-idea').classList.contains('active')) return;
+  if (document.getElementById('modal-guide').classList.contains('active') && e.key === 'Escape') {
+    document.getElementById('modal-guide').classList.remove('active');
+    return;
+  }
+
+  switch (e.key.toLowerCase()) {
+    case ' ': e.preventDefault(); togglePlay(); break;
+    case 'arrowright': e.preventDefault(); stepChunk(1); break;
+    case 'arrowleft': e.preventDefault(); stepChunk(-1); break;
+    case 'arrowdown': e.preventDefault(); changePar(1); break;
+    case 'arrowup': e.preventDefault(); changePar(-1); break;
+    case 'f': e.preventDefault(); togglePresentation(); break;
+    case 'd': document.documentElement.setAttribute('data-theme', 'dark'); break;
+    case 'l': document.documentElement.setAttribute('data-theme', 'light'); break;
+    case 'r': e.preventDefault(); restartPar(); break;
+    case 'escape': document.body.classList.remove('presentation'); break;
+  }
+});
+
+function loadSampleData() {
+  document.getElementById('input-text').value = `The history of the modern bicycle dates back to the 19th century, a period marked by rapid industrialization and innovation. The first recognizable bicycle, known as the "dandy horse," was invented by Karl von Drais in 1817. It lacked pedals and was propelled by the rider pushing their feet against the ground. This invention laid the groundwork for future developments.
+
+By the 1860s, French inventors Pierre Michaux and Pierre Lallement added a mechanical crank drive with pedals on an enlarged front wheel. This machine, often called the "boneshaker" due to its rigid wood and iron frame, made riding difficult on cobblestone streets. However, it represented a significant leap in personal transportation.
+
+In the 1870s, the "penny-farthing" bicycle emerged, featuring a massive front wheel for higher speeds. While popular, it was notoriously dangerous, as the rider sat high up, making falls treacherous. It wasn't until the 1880s that the "safety bicycle" was introduced by John Kemp Starley. It featured a chain drive to the rear wheel and equally sized wheels, making it vastly safer and more accessible.`;
+  
+  document.getElementById('input-headings').value = `Early Innovations and the First Bicycle
+The Dangers of High Speeds
+The Evolution of the Pedal System
+The Invention of the Safety Bicycle`;
+}
+
+function loadData() {
+  const rawText = document.getElementById('input-text').value;
+  app.paragraphs = rawText.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
+  if (!app.paragraphs.length) return alert('Please enter some text.');
+  
+  const rawHeadings = document.getElementById('input-headings').value;
+  app.headings = rawHeadings.split(/\n/).map(h => h.trim()).filter(Boolean);
+  
+  app.currentPar = 0;
+  app.answers = [];
+  app.elapsedSecs = 0;
+  document.getElementById('match-ui').classList.add('hidden');
+  app.ui.container.classList.remove('hidden');
+  document.getElementById('controls-bar').classList.remove('hidden');
+  
+  updateSettings();
+  startGlobalTimer();
+  loadParagraph();
+}
+
+function updateSettings() {
+  const oldSkip = app.settings.skipStopwords;
+  const oldList = app.settings.stopwordsList ? app.settings.stopwordsList.join(',') : '';
+
+  app.settings.mode = parseInt(document.getElementById('select-mode').value);
+  
+  const chunkInput = document.getElementById('input-chunk');
+  if (app.settings.mode === 5 || app.settings.mode === 6) {
+    chunkInput.disabled = true;
+    chunkInput.style.opacity = '0.5';
+    chunkInput.title = 'Chunk size is automatically determined in Semantic modes';
+  } else {
+    chunkInput.disabled = false;
+    chunkInput.style.opacity = '1';
+    chunkInput.title = '';
+  }
+  
+  app.settings.wpm = parseInt(document.getElementById('input-wpm').value);
+  app.settings.chunkSize = parseInt(chunkInput.value);
+  app.settings.progressive = parseInt(document.getElementById('input-prog').value);
+  app.settings.distractor = document.getElementById('select-distractor').value;
+  app.settings.fontSize = parseInt(document.getElementById('input-font').value);
+  app.settings.fontFamily = document.getElementById('select-font-family').value;
+  app.settings.align = document.getElementById('select-align').value;
+  app.settings.width = document.getElementById('select-width').value;
+  app.settings.glowColor = document.getElementById('select-glow-color').value;
+  app.settings.pausePunct = document.getElementById('input-pause-punct').checked;
+  app.settings.skipStopwords = document.getElementById('input-skip-stopwords').checked;
+  
+  const newList = document.getElementById('input-stopwords-list').value;
+  app.settings.stopwordsList = newList.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  
+  document.getElementById('group-stopwords').style.display = app.settings.skipStopwords ? 'flex' : 'none';
+  
+  app.ui.display.className = 'text-display mode-' + app.settings.mode;
+  if (app.settings.glowColor !== 'default') {
+    app.ui.display.classList.add('glow-' + app.settings.glowColor);
+  }
+  
+  app.ui.display.style.fontSize = app.settings.fontSize + 'px';
+  app.ui.display.style.fontFamily = app.settings.fontFamily;
+  app.ui.display.style.textAlign = (app.settings.mode === 1 || app.settings.mode === 3 || app.settings.mode === 7) ? 'center' : app.settings.align;
+  app.ui.display.style.maxWidth = app.settings.width;
+  
+  if (app.words.length) {
+    if (oldSkip !== app.settings.skipStopwords || oldList !== newList) {
+      buildWords();
+    } else {
+      if (app.settings.mode === 2) calculateLines();
+      renderState();
+    }
+  }
+  
+  if (app.isPlaying) {
+    startDistractor();
+  } else {
+    stopDistractor();
+  }
+}
+
+function loadParagraph() {
+  if (app.currentPar >= app.paragraphs.length) {
+    finishReading();
+    return;
+  }
+  
+  if (app.currentPar > 0) {
+    app.settings.wpm += app.settings.progressive;
+    document.getElementById('input-wpm').value = app.settings.wpm;
+  }
+  
+  document.getElementById('lbl-par').textContent = app.currentPar + 1;
+  document.getElementById('lbl-total-par').textContent = app.paragraphs.length;
+  document.getElementById('lbl-wpm').textContent = app.settings.wpm;
+  
+  buildWords();
+}
+
+function buildWords() {
+  const text = app.paragraphs[app.currentPar];
+  if (!text) return;
+  
+  let rawWords = text.split(/\s+/).filter(Boolean);
+  
+  if (app.settings.skipStopwords) {
+    rawWords = rawWords.filter(w => {
+      const clean = w.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").toLowerCase();
+      return !app.settings.stopwordsList.includes(clean);
+    });
+  }
+  
+  app.words = rawWords;
+  app.currentChunk = 0;
+  
+  app.ui.display.innerHTML = '';
+  app.words.forEach((w, i) => {
+    const span = document.createElement('span');
+    span.textContent = w + ' ';
+    span.className = 'word';
+    span.id = 'w-' + i;
+    app.ui.display.appendChild(span);
+  });
+  
+  if (app.settings.mode === 2) {
+    setTimeout(() => {
+      calculateLines();
+      renderState();
+    }, 100);
+  } else {
+    if (app.settings.mode === 5 || app.settings.mode === 6) calculateMeaningfulChunks();
+    renderState();
+  }
+}
+
+function calculateMeaningfulChunks() {
+  app.meaningfulChunks = [];
+  const breakWords = new Set(['and', 'but', 'or', 'so', 'because', 'although', 'if', 'when', 'while', 'that', 'which', 'who', 'where', 'in', 'on', 'at', 'by', 'for', 'with', 'about', 'to', 'from', 'of', 'as']);
+  
+  let currentChunk = [];
+  for (let i = 0; i < app.words.length; i++) {
+    const w = app.words[i];
+    const cleanW = w.toLowerCase().replace(/[^\w]/g, '');
+    const prevW = i > 0 ? app.words[i-1] : '';
+    const hasPunctuation = /[.,:;?!"]$/.test(prevW);
+    
+    if (currentChunk.length > 0 && (hasPunctuation || (breakWords.has(cleanW) && currentChunk.length >= 3) || currentChunk.length >= 7)) {
+      app.meaningfulChunks.push(currentChunk);
+      currentChunk = [];
+    }
+    
+    currentChunk.push(i);
+  }
+  if (currentChunk.length > 0) app.meaningfulChunks.push(currentChunk);
+}
+
+function calculateLines() {
+  app.lines = [];
+  let currentTop = -1;
+  let currentLine = [];
+  app.words.forEach((w, i) => {
+    const span = document.getElementById('w-' + i);
+    if (!span) return;
+    if (Math.abs(span.offsetTop - currentTop) > 10) {
+      if (currentLine.length) app.lines.push(currentLine);
+      currentLine = [i];
+      currentTop = span.offsetTop;
+    } else {
+      currentLine.push(i);
+    }
+  });
+  if (currentLine.length) app.lines.push(currentLine);
+}
+
+function renderState() {
+  const m = app.settings.mode;
+  const start = app.currentChunk;
+  const end = start + app.settings.chunkSize;
+  
+  if (m === 1 || m === 3 || m === 5) {
+    let chunkIndices = [];
+    if (m === 5) {
+      let chunk = app.meaningfulChunks.find(c => c.includes(start));
+      chunkIndices = chunk || [start];
+    }
+    app.words.forEach((w, i) => {
+      const span = document.getElementById('w-' + i);
+      let isVisible = false;
+      if (m === 1 || m === 3) isVisible = (i >= start && i < end);
+      else if (m === 5) isVisible = chunkIndices.includes(i);
+      
+      if (span) span.className = isVisible ? 'word' : 'word hidden';
+    });
+  } else if (m === 4 || m === 6 || m === 7) {
+    let chunkIndices = [];
+    if (m === 6) {
+      let chunk = app.meaningfulChunks.find(c => c.includes(start));
+      chunkIndices = chunk || [start];
+    }
+    app.words.forEach((w, i) => {
+      const span = document.getElementById('w-' + i);
+      let isHighlight = false;
+      if (m === 4 || m === 7) isHighlight = (i >= start && i < end);
+      else if (m === 6) isHighlight = chunkIndices.includes(i);
+      
+      if (span) span.className = isHighlight ? 'word highlight' : 'word dimmed';
+    });
+  } else if (m === 2) {
+    let lineIdx = app.lines.findIndex(l => l.includes(start));
+    if (lineIdx === -1) lineIdx = 0;
+    
+    app.words.forEach((w, i) => {
+      const span = document.getElementById('w-' + i);
+      if (span) {
+        let thisLine = app.lines.findIndex(l => l.includes(i));
+        if (thisLine === lineIdx) span.className = 'word highlight';
+        else if (thisLine < lineIdx) span.className = 'word dimmed-past';
+        else span.className = 'word dimmed-future';
+      }
+    });
+    
+    const activeSpan = document.getElementById('w-' + start);
+    if (activeSpan) {
+      app.ui.container.scrollTo({
+        top: activeSpan.offsetTop - app.ui.container.offsetTop - 150,
+        behavior: 'smooth'
+      });
+    }
+  }
+
+  // Update progress
+  const totalItems = app.paragraphs.length * app.words.length; // Approximate total progress (simplification: we just use par progress + chunk progress)
+  let percent = 0;
+  if (app.paragraphs.length > 0) {
+    const parPercent = app.currentPar / app.paragraphs.length;
+    const chunkPercent = (app.currentChunk / app.words.length) * (1 / app.paragraphs.length);
+    percent = (parPercent + chunkPercent) * 100;
+  }
+  
+  document.getElementById('progress-fill').style.width = Math.min(100, Math.max(0, percent)) + '%';
+  document.getElementById('progress-text').textContent = Math.round(percent) + '%';
+}
+
+function togglePlay() {
+  if (!app.words.length) return;
+  app.isPlaying = !app.isPlaying;
+  app.ui.playBtn.innerHTML = app.isPlaying ? 'Pause <kbd>Space</kbd>' : 'Play <kbd>Space</kbd>';
+  app.ui.playBtn.classList.toggle('primary', !app.isPlaying);
+  if (app.isPlaying) {
+    app.ui.playBtn.style.backgroundColor = 'var(--border-color)';
+    app.ui.playBtn.style.color = 'var(--text-primary)';
+  } else {
+    app.ui.playBtn.style.backgroundColor = '';
+    app.ui.playBtn.style.color = '';
+  }
+  
+  if (app.isPlaying) {
+    tick();
+    startDistractor();
+  } else {
+    clearTimeout(app.tickTimeout);
+    stopDistractor();
+  }
+}
+
+function startDistractor() {
+  clearInterval(app.distractorInterval);
+  const overlay = document.getElementById('distractor-overlay');
+  if (app.settings.distractor === 'none') {
+    overlay.style.opacity = '0';
+    return;
+  }
+  overlay.style.opacity = '0.3';
+  
+  let numDistractor = 1;
+  let charDistractor = 65; // 'A'
+  
+  app.distractorInterval = setInterval(() => {
+    if (app.settings.distractor === 'numbers') {
+      overlay.textContent = numDistractor;
+      numDistractor = numDistractor >= 4 ? 1 : numDistractor + 1;
+    } else if (app.settings.distractor === 'letters') {
+      overlay.textContent = String.fromCharCode(charDistractor);
+      charDistractor = charDistractor >= 68 ? 65 : charDistractor + 1;
+    }
+  }, 400); // update every 400ms
+}
+
+function stopDistractor() {
+  clearInterval(app.distractorInterval);
+  document.getElementById('distractor-overlay').style.opacity = '0';
+}
+
+function tick() {
+  if (!app.isPlaying) return;
+  
+  let step = app.settings.chunkSize;
+  if (app.settings.mode === 3) step = 1;
+  if (app.settings.mode === 2) {
+    let line = app.lines.find(l => l.includes(app.currentChunk));
+    step = line ? line.length : 1;
+  }
+  if (app.settings.mode === 5 || app.settings.mode === 6) {
+    let chunk = app.meaningfulChunks.find(c => c.includes(app.currentChunk));
+    step = chunk ? chunk.length : 1;
+  }
+  
+  app.currentChunk += step;
+  
+  if (app.currentChunk >= app.words.length) {
+    app.isPlaying = false;
+    app.ui.playBtn.innerHTML = 'Play <kbd>Space</kbd>';
+    app.ui.playBtn.classList.add('primary');
+    app.ui.playBtn.style.backgroundColor = '';
+    app.ui.playBtn.style.color = '';
+    clearTimeout(app.tickTimeout);
+    stopDistractor();
+    showIdeaModal();
+    return;
+  }
+  
+  renderState();
+  
+  const msPerWord = 60000 / app.settings.wpm;
+  let delay = msPerWord * step;
+  
+  // AccelaReader punctuation pause logic
+  if (app.settings.pausePunct && app.words.length > 0) {
+    // Look at the last word in the current chunk
+    const lastWordIdx = Math.min(app.currentChunk - 1, app.words.length - 1);
+    if (lastWordIdx >= 0) {
+      const lastWord = app.words[lastWordIdx];
+      if (lastWord.endsWith('.') || lastWord.endsWith('!') || lastWord.endsWith('?')) {
+        delay *= 1.5; // 50% extra delay for sentence end
+      } else if (lastWord.endsWith(',') || lastWord.endsWith(';') || lastWord.endsWith(':')) {
+        delay *= 1.2; // 20% extra delay for comma/clause
+      }
+    }
+  }
+  
+  app.tickTimeout = setTimeout(tick, delay);
+}
+
+function stepChunk(dir) {
+  clearTimeout(app.tickTimeout);
+  let step = app.settings.chunkSize;
+  if (app.settings.mode === 3) step = 1;
+  if (app.settings.mode === 2) {
+    let idx = app.lines.findIndex(l => l.includes(app.currentChunk));
+    idx = Math.max(0, Math.min(app.lines.length - 1, idx + dir));
+    app.currentChunk = app.lines[idx] ? app.lines[idx][0] : 0;
+  } else if (app.settings.mode === 5 || app.settings.mode === 6) {
+    let idx = app.meaningfulChunks.findIndex(c => c.includes(app.currentChunk));
+    idx = Math.max(0, Math.min(app.meaningfulChunks.length - 1, idx + dir));
+    app.currentChunk = app.meaningfulChunks[idx] ? app.meaningfulChunks[idx][0] : 0;
+  } else {
+    app.currentChunk += (dir * step);
+  }
+  
+  app.currentChunk = Math.max(0, Math.min(app.currentChunk, app.words.length - 1));
+  renderState();
+  if (app.isPlaying) tick();
+}
+
+function changePar(dir) {
+  clearTimeout(app.tickTimeout);
+  stopDistractor();
+  app.isPlaying = false;
+  app.ui.playBtn.innerHTML = 'Play <kbd>Space</kbd>';
+  app.ui.playBtn.classList.add('primary');
+  app.ui.playBtn.style.backgroundColor = '';
+  app.ui.playBtn.style.color = '';
+  app.currentPar += dir;
+  app.currentPar = Math.max(0, Math.min(app.currentPar, app.paragraphs.length - 1));
+  if (app.paragraphs.length) loadParagraph();
+}
+
+function restartPar() {
+  clearTimeout(app.tickTimeout);
+  stopDistractor();
+  app.isPlaying = false;
+  app.ui.playBtn.innerHTML = 'Play <kbd>Space</kbd>';
+  app.ui.playBtn.classList.add('primary');
+  app.ui.playBtn.style.backgroundColor = '';
+  app.ui.playBtn.style.color = '';
+  app.currentChunk = 0;
+  if (app.words.length) renderState();
+}
+
+function showIdeaModal() {
+  if (app.headings.length === 0) {
+    app.currentPar++;
+    loadParagraph();
+    return;
+  }
+  document.getElementById('modal-idea').classList.add('active');
+  document.getElementById('modal-par-num').textContent = app.currentPar + 1;
+  const input = document.getElementById('input-idea');
+  input.value = '';
+  document.getElementById('idea-error').style.display = 'none';
+  setTimeout(() => input.focus(), 100);
+}
+
+function saveIdea() {
+  const val = document.getElementById('input-idea').value.trim();
+  const wc = val.split(/\s+/).filter(Boolean).length;
+  if (wc > 5) {
+    document.getElementById('idea-error').style.display = 'block';
+    return;
+  }
+  app.answers[app.currentPar] = val;
+  document.getElementById('modal-idea').classList.remove('active');
+  app.currentPar++;
+  loadParagraph();
+}
+
+function finishReading() {
+  clearInterval(app.timerInterval);
+  app.ui.container.classList.add('hidden');
+  document.getElementById('controls-bar').classList.add('hidden');
+  
+  if (app.headings.length > 0) {
+    setupMatchUI();
+  } else {
+    app.ui.display.innerHTML = '<div style="text-align:center;"><h2>Training Complete!</h2><p style="color:var(--text-secondary); margin-top: 10px;">All paragraphs finished.</p></div>';
+    app.ui.container.classList.remove('hidden');
+  }
+}
+
+function setupMatchUI() {
+  const matchUI = document.getElementById('match-ui');
+  matchUI.classList.remove('hidden');
+  
+  const left = document.getElementById('match-left');
+  const right = document.getElementById('match-right');
+  left.innerHTML = '';
+  right.innerHTML = '';
+  
+  app.paragraphs.forEach((p, i) => {
+    left.innerHTML += `
+      <div class="match-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>Paragraph ${String.fromCharCode(65 + i)}</strong>
+        </div>
+        <div style="font-style:italic; color:var(--text-secondary); font-size: 14px;">Your Idea: "${app.answers[i] || 'No answer'}"</div>
+        <div class="drop-zone" data-par="${i}">Drop heading here</div>
+      </div>
+    `;
+  });
+  
+  const shuffled = [...app.headings].sort(() => Math.random() - 0.5);
+  shuffled.forEach((h, i) => {
+    right.innerHTML += `<div class="draggable-heading" draggable="true" id="h-${i}">${h}</div>`;
+  });
+  
+  initDragAndDrop();
+}
+
+function initDragAndDrop() {
+  const draggables = document.querySelectorAll('.draggable-heading');
+  const zones = document.querySelectorAll('.drop-zone');
+  const rightArea = document.getElementById('match-right');
+  
+  draggables.forEach(d => {
+    d.addEventListener('dragstart', () => d.classList.add('dragging'));
+    d.addEventListener('dragend', () => d.classList.remove('dragging'));
+  });
+  
+  zones.forEach(z => {
+    z.addEventListener('dragover', e => {
+      e.preventDefault();
+      z.classList.add('drag-over');
+    });
+    z.addEventListener('dragleave', () => z.classList.remove('drag-over'));
+    z.addEventListener('drop', e => {
+      e.preventDefault();
+      z.classList.remove('drag-over');
+      const dragged = document.querySelector('.dragging');
+      if (!dragged) return;
+      if (z.children.length > 0) {
+        rightArea.appendChild(z.children[0]);
+      }
+      z.innerHTML = '';
+      z.appendChild(dragged);
+    });
+  });
+  
+  rightArea.addEventListener('dragover', e => e.preventDefault());
+  rightArea.addEventListener('drop', e => {
+    e.preventDefault();
+    const dragged = document.querySelector('.dragging');
+    if (dragged) rightArea.appendChild(dragged);
+  });
+}
+
+function startGlobalTimer() {
+  clearInterval(app.timerInterval);
+  app.timerInterval = setInterval(() => {
+    app.elapsedSecs++;
+    const m = Math.floor(app.elapsedSecs / 60).toString().padStart(2, '0');
+    const s = (app.elapsedSecs % 60).toString().padStart(2, '0');
+    document.getElementById('lbl-time').textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', t);
+}
+
+function togglePresentation() {
+  document.body.classList.toggle('presentation');
+}
+
+// Window resize handling for mode 2 recalculations
+let resizeTimeout;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimeout);
+  resizeTimeout = setTimeout(() => {
+    if (app.settings.mode === 2 && app.words.length > 0) {
+      calculateLines();
+      renderState();
+    }
+  }, 150);
+});
+</script>
+</body>
+</html>
